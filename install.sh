@@ -42,14 +42,8 @@ apt-get install -y python3 python3-pip
 pip3 install -r requirements.txt
 
 # Ask for camera settings
-read -rp "Enter Dahua camera IP [camera_ip]: " CAM_IP
-CAM_IP="${CAM_IP:-camera_ip}"
-
-read -rp "Enter Dahua camera HTTP port [80]: " CAM_PORT
-CAM_PORT="${CAM_PORT:-80}"
-
-read -rp "Enter snapshot channel [1]: " CHANNEL
-CHANNEL="${CHANNEL:-1}"
+read -rp "Enter camera snapshot URL [http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1]: " CAM_URL
+CAM_URL="${CAM_URL:-http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1}"
 
 read -rp "Enter camera username [camera_user]: " CAM_USER
 CAM_USER="${CAM_USER:-camera_user}"
@@ -65,7 +59,7 @@ LISTEN_PORT="${LISTEN_PORT:-5000}"
 
 # Write .env
 cat > "$INSTALL_DIR/.env" <<EOF
-WINDY_CAM_URL=http://${CAM_IP}:${CAM_PORT}/cgi-bin/snapshot.cgi?channel=${CHANNEL}
+WINDY_CAM_URL=${CAM_URL}
 WINDY_CAM_USER=${CAM_USER}
 WINDY_CAM_PASS=${CAM_PASS}
 WINDY_CACHE_TIME=${CACHE_TIME}

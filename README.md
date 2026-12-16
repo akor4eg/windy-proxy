@@ -29,9 +29,7 @@ sudo ./install.sh
 ```
 
 The installer will ask for:
-- camera IP
-- camera HTTP port
-- snapshot channel
+- camera snapshot URL
 - camera username/password
 - cache time
 - proxy listen port

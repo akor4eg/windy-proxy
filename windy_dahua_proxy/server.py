@@ -6,6 +6,25 @@ import requests
 from flask import Flask, Response
 from requests.auth import HTTPDigestAuth
 
+
+def load_env(filepath=".env"):
+    """Load KEY=VALUE pairs from a simple .env file."""
+    if not os.path.exists(filepath):
+        return
+    with open(filepath, "r") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip()
+            if key and key not in os.environ:
+                os.environ[key] = value
+
+
+load_env()
+
 app = Flask(__name__)
 
 CAM_URL = os.environ.get("WINDY_CAM_URL", "http://192.168.1.108/cgi-bin/snapshot.cgi?channel=1")

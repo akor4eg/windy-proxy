@@ -2,52 +2,68 @@
 
 Tiny Flask proxy that fetches a Dahua IP camera snapshot and exposes it as a public URL for [Windy.com webcams](https://webcams-admin.windy.com/).
 
-The camera stays behind your firewall; only this proxy is reachable from the internet.
+The camera stays in your local network; only this proxy is reachable from the internet.
 
 ## Features
 
 - HTTP Digest authentication to Dahua camera
 - In-memory image cache (configurable)
-- No hardcoded credentials — all settings come from environment variables
+- No credentials in source code — all settings live in `.env`
 - Systemd service included
+- One-command installer
 
-## Install
+## Quick install
 
-### Option 1: install directly from GitHub
+On your server run:
 
 ```bash
-pip3 install git+https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git
+sudo bash -c "$(curl -sSL https://raw.githubusercontent.com/YOUR_USERNAME/windy-dahua-proxy/main/install.sh)"
 ```
 
-Then run:
+Or clone and run the installer manually:
 
 ```bash
-WINDY_CAM_URL="http://192.168.1.108/cgi-bin/snapshot.cgi?channel=1" \
-WINDY_CAM_USER="windy" \
-WINDY_CAM_PASS="your_secure_password" \
-windy-dahua-proxy
+git clone https://github.com/YOUR_USERNAME/windy-dahua-proxy.git
+cd windy-dahua-proxy
+sudo ./install.sh
 ```
 
-### Option 2: clone and install manually
+The installer will ask for:
+- camera IP
+- snapshot channel
+- camera username/password
+- cache time
+- listen port
+
+Then it creates `.env`, installs dependencies and starts a systemd service.
+
+## Manual install
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_PRIVATE_REPO.git /opt/windy-dahua-proxy
+sudo apt-get update
+sudo apt-get install -y python3 python3-pip
+
+git clone https://github.com/YOUR_USERNAME/windy-dahua-proxy.git /opt/windy-dahua-proxy
 cd /opt/windy-dahua-proxy
 pip3 install -r requirements.txt
-```
 
-Run:
-
-```bash
-export WINDY_CAM_URL="http://192.168.1.108/cgi-bin/snapshot.cgi?channel=1"
-export WINDY_CAM_USER="windy"
-export WINDY_CAM_PASS="your_secure_password"
+cp .env.example .env
+nano .env
 python3 -m windy_dahua_proxy.server
 ```
 
 ## Configuration
 
-All settings are passed via environment variables:
+All settings are read from `.env` in the working directory:
+
+```text
+WINDY_CAM_URL=http://192.168.1.108/cgi-bin/snapshot.cgi?channel=1
+WINDY_CAM_USER=windy
+WINDY_CAM_PASS=your_secure_password
+WINDY_CACHE_TIME=60
+WINDY_LISTEN_HOST=0.0.0.0
+WINDY_LISTEN_PORT=5000
+```
 
 | Variable | Default | Description |
 |---|---|---|
@@ -58,24 +74,16 @@ All settings are passed via environment variables:
 | `WINDY_LISTEN_HOST` | `0.0.0.0` | Bind address |
 | `WINDY_LISTEN_PORT` | `5000` | Bind port |
 
-Copy `.env.example` to `.env`, fill in your values and source it:
-
-```bash
-cp .env.example .env
-nano .env
-source .env
-```
-
 ## Systemd service
 
-Edit `windy-proxy.service` to set your real `WINDY_CAM_URL`, `WINDY_CAM_USER` and `WINDY_CAM_PASS`, then install it:
+If you used `install.sh`, the service is already installed. Otherwise:
 
 ```bash
-cp windy-proxy.service /etc/systemd/system/windy-proxy.service
-systemctl daemon-reload
-systemctl enable windy-proxy
-systemctl start windy-proxy
-systemctl status windy-proxy
+sudo cp windy-proxy.service /etc/systemd/system/windy-proxy.service
+sudo systemctl daemon-reload
+sudo systemctl enable windy-proxy
+sudo systemctl start windy-proxy
+sudo systemctl status windy-proxy
 ```
 
 ## Windy.com setup
@@ -90,4 +98,5 @@ http://YOUR_SERVER_IP:5000/snapshot.jpg
 
 - Create a dedicated camera user with only live-view permission.
 - Do not expose the Dahua camera web UI to the internet directly.
-- Restrict port `5000` on your server firewall to Windy IP ranges if possible.
+- Restrict port `5000` on your server firewall if possible.
+- `.env` contains the camera password; keep it readable only by root (`chmod 600 .env`).

@@ -17,14 +17,14 @@ The camera stays in your local network; only this proxy is reachable from the in
 On your server run:
 
 ```bash
-sudo bash -c "$(curl -sSL https://raw.githubusercontent.com/YOUR_USERNAME/windy-dahua-proxy/main/install.sh)"
+sudo bash -c "$(curl -sSL https://raw.githubusercontent.com/akor4eg/windy-proxy/main/install.sh)"
 ```
 
 Or clone and run the installer manually:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/windy-dahua-proxy.git
-cd windy-dahua-proxy
+git clone https://github.com/akor4eg/windy-proxy.git
+cd windy-proxy
 sudo ./install.sh
 ```
 
@@ -43,8 +43,8 @@ Then it creates `.env`, installs dependencies and starts a systemd service.
 sudo apt-get update
 sudo apt-get install -y python3 python3-pip
 
-git clone https://github.com/YOUR_USERNAME/windy-dahua-proxy.git /opt/windy-dahua-proxy
-cd /opt/windy-dahua-proxy
+git clone https://github.com/akor4eg/windy-proxy.git /opt/windy-proxy
+cd /opt/windy-proxy
 pip3 install -r requirements.txt
 
 cp .env.example .env

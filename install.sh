@@ -1,8 +1,8 @@
 #!/bin/bash
 set -e
 
-INSTALL_DIR="/opt/windy-dahua-proxy"
-REPO_URL="https://github.com/YOUR_USERNAME/windy-dahua-proxy.git"
+INSTALL_DIR="/opt/windy-proxy"
+REPO_URL="https://github.com/akor4eg/windy-proxy.git"
 
 if [ "$EUID" -ne 0 ]; then
     echo "Please run as root (use sudo)"
@@ -73,7 +73,7 @@ EOF
 chmod 600 "$INSTALL_DIR/.env"
 
 # Install systemd service
-sed "s|/opt/windy-dahua-proxy|$INSTALL_DIR|g" "$INSTALL_DIR/windy-proxy.service" > /etc/systemd/system/windy-proxy.service
+sed "s|/opt/windy-proxy|$INSTALL_DIR|g" "$INSTALL_DIR/windy-proxy.service" > /etc/systemd/system/windy-proxy.service
 
 systemctl daemon-reload
 systemctl enable windy-proxy

@@ -1,12 +1,12 @@
-# Windy Dahua Proxy
+# Windy Cam Proxy
 
-Tiny Flask proxy that fetches a Dahua IP camera snapshot and exposes it as a public URL for [Windy.com webcams](https://webcams-admin.windy.com/).
+Tiny Flask proxy that fetches an IP camera snapshot and exposes it as a public URL for [Windy.com webcams](https://webcams-admin.windy.com/).
 
-The camera stays in your local network; only this proxy is reachable from the internet.
+Tested with Dahua cameras. The camera stays in your local network; only this proxy is reachable from the internet.
 
 ## Features
 
-- HTTP Digest authentication to Dahua camera
+- HTTP Digest authentication to camera
 - In-memory image cache (configurable)
 - No credentials in source code — all settings live in `.env`
 - Systemd service included
@@ -30,10 +30,11 @@ sudo ./install.sh
 
 The installer will ask for:
 - camera IP
+- camera HTTP port
 - snapshot channel
 - camera username/password
 - cache time
-- listen port
+- proxy listen port
 
 Then it creates `.env`, installs dependencies and starts a systemd service.
 
@@ -57,8 +58,8 @@ python3 -m windy_dahua_proxy.server
 All settings are read from `.env` in the working directory:
 
 ```text
-WINDY_CAM_URL=http://192.168.1.108/cgi-bin/snapshot.cgi?channel=1
-WINDY_CAM_USER=windy
+WINDY_CAM_URL=http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1
+WINDY_CAM_USER=camera_user
 WINDY_CAM_PASS=your_secure_password
 WINDY_CACHE_TIME=60
 WINDY_LISTEN_HOST=0.0.0.0
@@ -67,8 +68,8 @@ WINDY_LISTEN_PORT=5000
 
 | Variable | Default | Description |
 |---|---|---|
-| `WINDY_CAM_URL` | `http://192.168.1.108/cgi-bin/snapshot.cgi?channel=1` | Dahua snapshot URL |
-| `WINDY_CAM_USER` | `windy` | Camera user |
+| `WINDY_CAM_URL` | `http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1` | Camera snapshot URL |
+| `WINDY_CAM_USER` | `camera_user` | Camera user |
 | `WINDY_CAM_PASS` | *(empty)* | Camera password |
 | `WINDY_CACHE_TIME` | `60` | Cache image for N seconds |
 | `WINDY_LISTEN_HOST` | `0.0.0.0` | Bind address |
@@ -97,6 +98,6 @@ http://YOUR_SERVER_IP:5000/snapshot.jpg
 ## Security notes
 
 - Create a dedicated camera user with only live-view permission.
-- Do not expose the Dahua camera web UI to the internet directly.
+- Do not expose the camera web UI to the internet directly.
 - Restrict port `5000` on your server firewall if possible.
 - `.env` contains the camera password; keep it readable only by root (`chmod 600 .env`).

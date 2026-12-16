@@ -27,8 +27,10 @@ load_env()
 
 app = Flask(__name__)
 
-CAM_URL = os.environ.get("WINDY_CAM_URL", "http://192.168.1.108/cgi-bin/snapshot.cgi?channel=1")
-CAM_USER = os.environ.get("WINDY_CAM_USER", "windy")
+CAM_URL = os.environ.get(
+    "WINDY_CAM_URL", "http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1"
+)
+CAM_USER = os.environ.get("WINDY_CAM_USER", "camera_user")
 CAM_PASS = os.environ.get("WINDY_CAM_PASS", "")
 CACHE_TIME = int(os.environ.get("WINDY_CACHE_TIME", "60"))
 LISTEN_HOST = os.environ.get("WINDY_LISTEN_HOST", "0.0.0.0")

@@ -9,7 +9,7 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
-echo "=== Windy Dahua Proxy installer ==="
+echo "=== Windy Cam Proxy installer ==="
 
 # Detect if we are inside the cloned repo
 if [ -f "windy_dahua_proxy/server.py" ]; then
@@ -42,14 +42,17 @@ apt-get install -y python3 python3-pip
 pip3 install -r requirements.txt
 
 # Ask for camera settings
-read -rp "Enter Dahua camera IP [192.168.1.108]: " CAM_IP
-CAM_IP="${CAM_IP:-192.168.1.108}"
+read -rp "Enter Dahua camera IP [camera_ip]: " CAM_IP
+CAM_IP="${CAM_IP:-camera_ip}"
+
+read -rp "Enter Dahua camera HTTP port [80]: " CAM_PORT
+CAM_PORT="${CAM_PORT:-80}"
 
 read -rp "Enter snapshot channel [1]: " CHANNEL
 CHANNEL="${CHANNEL:-1}"
 
-read -rp "Enter camera username [windy]: " CAM_USER
-CAM_USER="${CAM_USER:-windy}"
+read -rp "Enter camera username [camera_user]: " CAM_USER
+CAM_USER="${CAM_USER:-camera_user}"
 
 read -rsp "Enter camera password: " CAM_PASS
 echo
@@ -57,12 +60,12 @@ echo
 read -rp "Enter cache time in seconds [60]: " CACHE_TIME
 CACHE_TIME="${CACHE_TIME:-60}"
 
-read -rp "Enter listen port [5000]: " LISTEN_PORT
+read -rp "Enter proxy listen port [5000]: " LISTEN_PORT
 LISTEN_PORT="${LISTEN_PORT:-5000}"
 
 # Write .env
 cat > "$INSTALL_DIR/.env" <<EOF
-WINDY_CAM_URL=http://${CAM_IP}/cgi-bin/snapshot.cgi?channel=${CHANNEL}
+WINDY_CAM_URL=http://${CAM_IP}:${CAM_PORT}/cgi-bin/snapshot.cgi?channel=${CHANNEL}
 WINDY_CAM_USER=${CAM_USER}
 WINDY_CAM_PASS=${CAM_PASS}
 WINDY_CACHE_TIME=${CACHE_TIME}

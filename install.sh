@@ -26,13 +26,17 @@ else
     SOURCE_DIR="$INSTALL_DIR"
 fi
 
-# Ensure target directory exists and copy source
+# Ensure target directory exists
 mkdir -p "$INSTALL_DIR"
-cp -r "$SOURCE_DIR"/windy_dahua_proxy "$INSTALL_DIR/"
-cp "$SOURCE_DIR"/requirements.txt "$INSTALL_DIR/"
-cp "$SOURCE_DIR"/windy-proxy.service "$INSTALL_DIR/"
-cp "$SOURCE_DIR"/README.md "$INSTALL_DIR/" 2>/dev/null || true
-cp "$SOURCE_DIR"/.env.example "$INSTALL_DIR/" 2>/dev/null || true
+
+# Copy source files only if source and target differ
+if [ "$SOURCE_DIR" != "$INSTALL_DIR" ]; then
+    cp -r "$SOURCE_DIR"/windy_dahua_proxy "$INSTALL_DIR/"
+    cp "$SOURCE_DIR"/requirements.txt "$INSTALL_DIR/"
+    cp "$SOURCE_DIR"/windy-proxy.service "$INSTALL_DIR/"
+    cp "$SOURCE_DIR"/README.md "$INSTALL_DIR/" 2>/dev/null || true
+    cp "$SOURCE_DIR"/.env.example "$INSTALL_DIR/" 2>/dev/null || true
+fi
 
 cd "$INSTALL_DIR"
 

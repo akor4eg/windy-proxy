@@ -9,6 +9,16 @@ if [ "$EUID" -ne 0 ]; then
     exit 1
 fi
 
+if [ ! -t 0 ]; then
+    echo "This installer is interactive and needs a terminal."
+    echo "Please run it as a script file instead of piping into bash -c:"
+    echo ""
+    echo "  curl -sSL -o /tmp/install-windy-proxy.sh https://raw.githubusercontent.com/akor4eg/windy-proxy/main/install.sh"
+    echo "  sudo bash /tmp/install-windy-proxy.sh"
+    echo ""
+    exit 1
+fi
+
 echo "=== Windy Cam Proxy installer ==="
 
 # Detect if we are inside the cloned repo

@@ -17,7 +17,8 @@ Tested with Dahua cameras. The camera stays in your local network; only this pro
 On your server run:
 
 ```bash
-sudo bash -c "$(curl -sSL https://raw.githubusercontent.com/akor4eg/windy-proxy/main/install.sh)"
+curl -sSL -o /tmp/install-windy-proxy.sh https://raw.githubusercontent.com/akor4eg/windy-proxy/main/install.sh
+sudo bash /tmp/install-windy-proxy.sh
 ```
 
 Or clone and run the installer manually:

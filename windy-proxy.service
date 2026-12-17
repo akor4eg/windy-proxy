@@ -1,11 +1,11 @@
 [Unit]
-Description=Windy Dahua Camera Proxy
+Description=Windy Cam Proxy
 After=network.target
 
 [Service]
 Type=simple
 User=root
-WorkingDirectory=/opt/windy-dahua-proxy
+WorkingDirectory=/opt/windy-proxy
 ExecStart=/usr/bin/python3 -m windy_dahua_proxy.server
 Restart=always
 RestartSec=5

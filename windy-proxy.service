@@ -9,6 +9,7 @@ WorkingDirectory=/opt/windy-proxy
 ExecStart=/usr/bin/python3 -m windy_dahua_proxy.server
 Restart=always
 RestartSec=5
+RuntimeMaxSec=86400
 
 [Install]
 WantedBy=multi-user.target

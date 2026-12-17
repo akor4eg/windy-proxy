@@ -71,7 +71,7 @@ def index():
 
 
 def main():
-    app.run(host=LISTEN_HOST, port=LISTEN_PORT)
+    app.run(host=LISTEN_HOST, port=LISTEN_PORT, threaded=True)
 
 
 if __name__ == "__main__":

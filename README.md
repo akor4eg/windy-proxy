@@ -58,7 +58,6 @@ All settings are read from `.env` in the working directory:
 
 ```text
 WINDY_CAM_URL=http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1
-WINDY_CAM_STREAM_URL=http://camera_ip:port/cgi-bin/mjpg/video.cgi?channel=1&subtype=1
 WINDY_CAM_USER=camera_user
 WINDY_CAM_PASS=your_secure_password
 WINDY_CACHE_TIME=60
@@ -69,14 +68,11 @@ WINDY_LISTEN_PORT=5000
 | Variable | Default | Description |
 |---|---|---|
 | `WINDY_CAM_URL` | `http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1` | Camera snapshot URL |
-| `WINDY_CAM_STREAM_URL` | `http://camera_ip:port/cgi-bin/mjpg/video.cgi?channel=1&subtype=1` | Camera MJPEG stream URL |
 | `WINDY_CAM_USER` | `camera_user` | Camera user |
 | `WINDY_CAM_PASS` | *(empty)* | Camera password |
 | `WINDY_CACHE_TIME` | `60` | Cache image for N seconds |
 | `WINDY_LISTEN_HOST` | `0.0.0.0` | Bind address |
 | `WINDY_LISTEN_PORT` | `5000` | Bind port |
-
-Set `WINDY_CAM_STREAM_URL` to an empty value to disable the stream proxy endpoint.
 
 ## Systemd service
 
@@ -96,12 +92,6 @@ In the Windy webcams admin panel set the **Image URL** to:
 
 ```text
 http://YOUR_SERVER_IP:5000/snapshot.jpg
-```
-
-If you configured a MJPEG stream, you can also set the **Stream URL** to:
-
-```text
-http://YOUR_SERVER_IP:5000/stream.mjpg
 ```
 
 ## Security notes

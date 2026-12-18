@@ -59,9 +59,6 @@ pip3 install -r requirements.txt
 read -rp "Enter camera snapshot URL [http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1]: " CAM_URL
 CAM_URL="${CAM_URL:-http://camera_ip:port/cgi-bin/snapshot.cgi?channel=1}"
 
-read -rp "Enter camera MJPEG stream URL (optional) [http://camera_ip:port/cgi-bin/mjpg/video.cgi?channel=1&subtype=1]: " CAM_STREAM_URL
-CAM_STREAM_URL="${CAM_STREAM_URL:-http://camera_ip:port/cgi-bin/mjpg/video.cgi?channel=1&subtype=1}"
-
 read -rp "Enter camera username [camera_user]: " CAM_USER
 CAM_USER="${CAM_USER:-camera_user}"
 
@@ -77,7 +74,6 @@ LISTEN_PORT="${LISTEN_PORT:-5000}"
 # Write .env
 cat > "$INSTALL_DIR/.env" <<EOF
 WINDY_CAM_URL=${CAM_URL}
-WINDY_CAM_STREAM_URL=${CAM_STREAM_URL}
 WINDY_CAM_USER=${CAM_USER}
 WINDY_CAM_PASS=${CAM_PASS}
 WINDY_CACHE_TIME=${CACHE_TIME}

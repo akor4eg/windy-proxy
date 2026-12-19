@@ -8,6 +8,8 @@ Tested with Dahua cameras. The camera stays in your local network; only this pro
 
 - HTTP Digest authentication to camera
 - In-memory image cache (configurable)
+- Optional snapshot saving for timelapse
+- Automatic cleanup of old snapshots
 - No credentials in source code — all settings live in `.env`
 - Systemd service included
 - One-command installer
@@ -34,6 +36,7 @@ The installer will ask for:
 - camera username/password
 - cache time
 - proxy listen port
+- whether to save snapshots for timelapse
 
 Then it creates `.env`, installs dependencies and starts a systemd service.
 
@@ -63,6 +66,10 @@ WINDY_CAM_PASS=your_secure_password
 WINDY_CACHE_TIME=60
 WINDY_LISTEN_HOST=0.0.0.0
 WINDY_LISTEN_PORT=5000
+WINDY_SAVE_SNAPSHOTS=false
+WINDY_SAVE_DIR=/var/www/windy
+WINDY_SAVE_INTERVAL=60
+WINDY_SAVE_RETENTION_DAYS=7
 ```
 
 | Variable | Default | Description |
@@ -73,6 +80,10 @@ WINDY_LISTEN_PORT=5000
 | `WINDY_CACHE_TIME` | `60` | Cache image for N seconds |
 | `WINDY_LISTEN_HOST` | `0.0.0.0` | Bind address |
 | `WINDY_LISTEN_PORT` | `5000` | Bind port |
+| `WINDY_SAVE_SNAPSHOTS` | `false` | Save snapshots to disk |
+| `WINDY_SAVE_DIR` | `/var/www/windy` | Directory for saved snapshots |
+| `WINDY_SAVE_INTERVAL` | `60` | Seconds between saves |
+| `WINDY_SAVE_RETENTION_DAYS` | `7` | Days to keep old snapshots |
 
 ## Systemd service
 
@@ -85,6 +96,20 @@ sudo systemctl enable windy-proxy
 sudo systemctl start windy-proxy
 sudo systemctl status windy-proxy
 ```
+
+## Timelapse
+
+Set `WINDY_SAVE_SNAPSHOTS=true` to save every fetched snapshot to disk. Files are stored in subfolders by date:
+
+```text
+/var/www/windy/
+├── 2026-12-19/
+│   ├── 2026-12-19_12-00-00.jpg
+│   ├── 2026-12-19_12-01-00.jpg
+│   └── ...
+```
+
+Use `WINDY_SAVE_INTERVAL` to control how often snapshots are saved, and `WINDY_SAVE_RETENTION_DAYS` to automatically delete old folders.
 
 ## Windy.com setup
 

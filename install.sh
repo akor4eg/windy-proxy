@@ -71,6 +71,23 @@ CACHE_TIME="${CACHE_TIME:-60}"
 read -rp "Enter proxy listen port [5000]: " LISTEN_PORT
 LISTEN_PORT="${LISTEN_PORT:-5000}"
 
+read -rp "Save snapshots for timelapse? [y/N]: " SAVE_ANSWER
+if [[ "$SAVE_ANSWER" =~ ^[Yy]$ ]]; then
+    SAVE_SNAPSHOTS="true"
+    read -rp "Enter save directory [/var/www/windy]: " SAVE_DIR
+    SAVE_DIR="${SAVE_DIR:-/var/www/windy}"
+    read -rp "Enter save interval in seconds [60]: " SAVE_INTERVAL
+    SAVE_INTERVAL="${SAVE_INTERVAL:-60}"
+    read -rp "Enter retention period in days [7]: " SAVE_RETENTION_DAYS
+    SAVE_RETENTION_DAYS="${SAVE_RETENTION_DAYS:-7}"
+    mkdir -p "$SAVE_DIR"
+else
+    SAVE_SNAPSHOTS="false"
+    SAVE_DIR="/var/www/windy"
+    SAVE_INTERVAL="60"
+    SAVE_RETENTION_DAYS="7"
+fi
+
 # Write .env
 cat > "$INSTALL_DIR/.env" <<EOF
 WINDY_CAM_URL=${CAM_URL}
@@ -79,6 +96,10 @@ WINDY_CAM_PASS=${CAM_PASS}
 WINDY_CACHE_TIME=${CACHE_TIME}
 WINDY_LISTEN_HOST=0.0.0.0
 WINDY_LISTEN_PORT=${LISTEN_PORT}
+WINDY_SAVE_SNAPSHOTS=${SAVE_SNAPSHOTS}
+WINDY_SAVE_DIR=${SAVE_DIR}
+WINDY_SAVE_INTERVAL=${SAVE_INTERVAL}
+WINDY_SAVE_RETENTION_DAYS=${SAVE_RETENTION_DAYS}
 EOF
 
 chmod 600 "$INSTALL_DIR/.env"
